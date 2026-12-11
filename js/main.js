@@ -10,24 +10,27 @@
   const navLinks = document.querySelector('.nav-links');
 
   if (hamburger && navLinks) {
+    function setMenu(open) {
+      hamburger.classList.toggle('open', open);
+      navLinks.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
     hamburger.addEventListener('click', function () {
-      hamburger.classList.toggle('open');
-      navLinks.classList.toggle('open');
+      setMenu(!navLinks.classList.contains('open'));
     });
 
     // Close menu when a link is clicked
     navLinks.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        hamburger.classList.remove('open');
-        navLinks.classList.remove('open');
+        setMenu(false);
       });
     });
 
     // Close menu on outside click
     document.addEventListener('click', function (e) {
       if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-        hamburger.classList.remove('open');
-        navLinks.classList.remove('open');
+        setMenu(false);
       }
     });
   }
@@ -67,9 +70,62 @@
     });
   }
 
+  /* --- Rotating Quotes --- */
+  function initQuoteRotator() {
+    var block = document.querySelector('.quote-band blockquote');
+    if (!block) return;
+    var p = block.querySelector('p');
+    var cite = block.querySelector('cite');
+    if (!p || !cite) return;
+
+    var quotes = [
+      {
+        text: '“I’ve never sold an Invisalign case. My job is to give patients the option to be healthy — and the choice is theirs.”',
+        cite: 'Dr. Phillip Platt · Building Confidence with Invisalign'
+      },
+      {
+        text: '“I plan about a hundred ClinChecks a year for other doctors — and I still remember my first one.”',
+        cite: 'Dr. Phillip Platt'
+      },
+      {
+        text: '“Alignment is the solution; Invisalign is the tool.”',
+        cite: 'Dr. Phillip Platt · Building Confidence with Invisalign'
+      }
+    ];
+
+    // Lock the band's height to the tallest quote so rotation never shifts layout.
+    function lockHeight() {
+      var original = p.textContent;
+      var max = 0;
+      quotes.forEach(function (q) {
+        p.textContent = q.text;
+        if (block.offsetHeight > max) max = block.offsetHeight;
+      });
+      p.textContent = original;
+      block.style.minHeight = max + 'px';
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(lockHeight);
+    } else {
+      window.addEventListener('load', lockHeight);
+    }
+
+    var i = 0;
+    setInterval(function () {
+      block.classList.add('quote-fading');
+      setTimeout(function () {
+        i = (i + 1) % quotes.length;
+        p.textContent = quotes[i].text;
+        cite.textContent = quotes[i].cite;
+        block.classList.remove('quote-fading');
+      }, 600);
+    }, 8000);
+  }
+
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     initFadeIn();
     setActiveNav();
+    initQuoteRotator();
   });
 })();

@@ -314,6 +314,203 @@ p + p { margin-top: 1.25rem; }
   flex-wrap: wrap;
 }
 
+/* --- Split hero (text + office photo) --- */
+.hero-split {
+  text-align: left;
+  padding: 8rem 1.5rem 9rem;
+  background:
+    radial-gradient(ellipse at 85% 30%, rgba(232,168,56,0.16), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(27,79,114,0.55), transparent 60%),
+    var(--color-bg);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.hero-split h1 {
+  max-width: none;
+  margin: 0 0 2rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 1.15;
+}
+.hero-split .hero-actions { justify-content: flex-start; }
+.hero-split h1 { margin-bottom: 1.25rem; }
+.hero-message {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  margin-bottom: 2rem;
+  max-width: 34rem;
+}
+@media (max-width: 900px) {
+  .hero-message { border-left: none; padding-left: 0; margin-left: auto; margin-right: auto; }
+}
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+.hero-photo {
+  position: relative;
+}
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 2px solid var(--color-accent);
+  border-radius: 14px;
+  opacity: 0.7;
+}
+.hero-photo img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+}
+
+/* --- Pillar cards overlapping the hero --- */
+.pillars-band {
+  padding: 0 1.5rem 3.5rem;
+  margin-top: -5rem;
+  position: relative;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.pillar {
+  background: var(--color-surface);
+  border-radius: 14px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 20px 45px -18px rgba(13,27,42,0.35);
+  border-top: 4px solid var(--color-accent);
+}
+.pillar-step {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--color-accent);
+  margin-bottom: 0.9rem;
+}
+.pillars-cta,
+.section-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+.section-cta {
+  margin-top: 4rem;
+}
+.pillar h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+.pillar p {
+  color: var(--color-text-light);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .hero.hero-split { padding: 6.5rem 1.25rem 8rem; text-align: center; }
+  .pillars-band { margin-top: -3.5rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-split .hero-actions { justify-content: center; }
+  .hero-photo { max-width: 520px; margin: 0 auto; }
+  .hero-photo::before { inset: 12px -12px -12px 12px; }
+  .pillars { grid-template-columns: 1fr; }
+}
+
+/* --- Quote band --- */
+.quote-band {
+  background: var(--color-bg);
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+.quote-band blockquote {
+  max-width: 800px;
+  margin: 0 auto;
+  transition: opacity 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.quote-band blockquote.quote-fading {
+  opacity: 0;
+}
+.quote-band blockquote p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  line-height: 1.45;
+  color: var(--color-surface);
+}
+.quote-band cite {
+  display: block;
+  margin-top: 1.4rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* --- Featured (flagship) talk --- */
+.talk-featured {
+  background: var(--color-bg);
+  color: var(--color-surface);
+  border-radius: 14px;
+  border-top: 4px solid var(--color-accent);
+  padding: 2.5rem 2.25rem;
+  margin-bottom: 2.5rem;
+}
+.talk-featured h3 {
+  color: var(--color-surface);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  margin: 0.9rem 0 0.75rem;
+}
+.talk-featured p {
+  color: rgba(255,255,255,0.8);
+  line-height: 1.65;
+}
+.talk-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.sessions-note {
+  text-align: center;
+  color: var(--color-text-light);
+  margin-bottom: 1.75rem;
+}
+
+.value-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  text-align: left;
+}
+.value-list li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-light);
+}
+.value-list li strong {
+  color: var(--color-text);
+}
+
 /* ==========================================================================
    VALUE CARDS
    ========================================================================== */
@@ -535,8 +732,7 @@ p + p { margin-top: 1.25rem; }
   content: '';
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 1.15em;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -786,5 +982,34 @@ p + p { margin-top: 1.25rem; }
 
   .page-header {
     padding: 8rem 1rem 3rem;
+  }
+}
+
+/* Experience subheadings (Speaking / Training) */
+.exp-subhead {
+  max-width: 720px;
+  margin: 2.25rem auto 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Logistics line in the Book section */
+.booking-logistics {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+  margin: -0.5rem 0 1.75rem;
+}
+
+/* Keep the long email button inside very narrow viewports */
+@media (max-width: 400px) {
+  .bottom-cta .btn {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    font-size: 0.95rem;
   }
 }
