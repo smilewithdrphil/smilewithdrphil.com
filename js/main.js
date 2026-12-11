@@ -80,15 +80,11 @@
 
     var quotes = [
       {
+        text: '“Dr. Platt’s lecture was incredibly engaging from start to finish. It was both accessible to newer Invisalign providers and relevant to seasoned veterans, which is a difficult balance to achieve. I’m glad I had the chance to hear it.”',
+        cite: 'Dr. Blake Roberts · Joplin, MO'
+      },
+      {
         text: '“I’ve never sold an Invisalign case. My job is to give patients the option to be healthy — and the choice is theirs.”',
-        cite: 'Dr. Phillip Platt · Building Confidence with Invisalign'
-      },
-      {
-        text: '“I plan about a hundred ClinChecks a year for other doctors — and I still remember my first one.”',
-        cite: 'Dr. Phillip Platt'
-      },
-      {
-        text: '“Alignment is the solution; Invisalign is the tool.”',
         cite: 'Dr. Phillip Platt · Building Confidence with Invisalign'
       }
     ];
