@@ -84,6 +84,10 @@
         cite: 'Dr. Blake Roberts · Joplin, MO'
       },
       {
+        text: '“Dr. Phillip Platt is an engaging speaker that has the technical knowledge and charisma to captivate a room. His presentation on case selection, team engagement, and getting to yes in regard to Invisalign is invaluable and relatable. His easy-to-implement principles have me ready for action Monday morning!”',
+        cite: 'Dr. Jay Brown · Joplin, MO'
+      },
+      {
         text: '“I’ve never sold an Invisalign case. My job is to give patients the option to be healthy — and the choice is theirs.”',
         cite: 'Dr. Phillip Platt · Building Confidence with Invisalign'
       }
