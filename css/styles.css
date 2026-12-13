@@ -1044,3 +1044,13 @@ p + p { margin-top: 1.25rem; }
   .credential-strip .container { gap: 1.4rem; }
   .credential-strip .sep { display: block; width: 2.5rem; height: 1px; align-self: center; }
 }
+
+/* Two stage photos side by side: Arkansas + Missouri (2026-12-13) */
+.talk-photos { max-width: 1000px; margin: 0 auto 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.talk-photos figure { margin: 0; }
+.talk-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(13, 27, 42, 0.15); }
+.talk-photos figcaption { margin-top: 0.6rem; text-align: center; font-size: 0.85rem; color: var(--color-text-light); }
+@media (max-width: 480px) {
+  .talk-photos { gap: 0.6rem; }
+  .talk-photos figcaption { font-size: 0.75rem; }
+}
