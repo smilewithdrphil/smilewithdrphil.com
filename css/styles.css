@@ -1031,3 +1031,16 @@ p + p { margin-top: 1.25rem; }
 .quote-dots { display: flex; gap: 0.55rem; }
 .quote-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: none; padding: 0; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: background 0.2s, transform 0.2s; }
 .quote-dot.active { background: var(--color-accent); transform: scale(1.25); }
+
+/* Credential strip: organization name on top, roles beneath (2026-12-13) */
+.credential-strip { line-height: 1.5; }
+.credential-strip .container { gap: 1.25rem 2.5rem; align-items: stretch; }
+.credential-strip .cred { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.credential-strip .cred-org { color: var(--color-accent); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.credential-strip .cred-role { color: rgba(255, 255, 255, 0.9); font-size: 0.98rem; }
+.credential-strip .nowrap { white-space: nowrap; }
+.credential-strip .sep { width: 1px; background: rgba(232, 168, 56, 0.45); align-self: stretch; }
+@media (max-width: 768px) {
+  .credential-strip .container { gap: 1.4rem; }
+  .credential-strip .sep { display: block; width: 2.5rem; height: 1px; align-self: center; }
+}
