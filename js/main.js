@@ -117,17 +117,64 @@
     }
 
     var i = 0;
-    function next() {
+    var timer = null;
+    var fading = false;
+
+    // Prev / dots / next controls, so visitors can see there are more quotes and move at their own pace.
+    var nav = document.querySelector('.quote-nav');
+    var dotsWrap = nav ? nav.querySelector('.quote-dots') : null;
+    var dots = [];
+    if (dotsWrap) {
+      quotes.forEach(function (q, idx) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'quote-dot';
+        d.setAttribute('aria-label', 'Show testimonial ' + (idx + 1) + ' of ' + quotes.length);
+        d.addEventListener('click', function () { goTo(idx); });
+        dotsWrap.appendChild(d);
+        dots.push(d);
+      });
+    }
+
+    function markDots() {
+      dots.forEach(function (d, idx) {
+        d.classList.toggle('active', idx === i);
+        d.setAttribute('aria-current', idx === i ? 'true' : 'false');
+      });
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { goTo((i + 1) % quotes.length); }, holdMs(quotes[i].text));
+    }
+
+    function goTo(idx) {
+      if (fading || idx === i) { schedule(); return; }
+      fading = true;
       block.classList.add('quote-fading');
       setTimeout(function () {
-        i = (i + 1) % quotes.length;
+        i = idx;
         p.textContent = quotes[i].text;
         cite.textContent = quotes[i].cite;
         block.classList.remove('quote-fading');
-        setTimeout(next, holdMs(quotes[i].text));
+        markDots();
+        fading = false;
+        schedule();
       }, 600);
     }
-    setTimeout(next, holdMs(quotes[0].text));
+
+    if (nav) {
+      nav.querySelector('.quote-prev').addEventListener('click', function () {
+        goTo((i - 1 + quotes.length) % quotes.length);
+      });
+      nav.querySelector('.quote-next').addEventListener('click', function () {
+        goTo((i + 1) % quotes.length);
+      });
+      nav.hidden = false;
+    }
+
+    markDots();
+    schedule();
   }
 
   /* --- Init --- */

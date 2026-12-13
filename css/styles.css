@@ -1022,3 +1022,12 @@ p + p { margin-top: 1.25rem; }
 /* Speaker sheet download under the booking button */
 .speaker-sheet-link { margin-top: 1.25rem; font-size: 0.95rem; }
 .speaker-sheet-link a { color: var(--color-primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* Testimonial controls: prev / dots / next */
+.quote-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.quote-nav[hidden] { display: none; }
+.quote-arrow { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1.5px solid var(--color-accent); background: transparent; color: var(--color-accent); font-size: 1.6rem; line-height: 1; padding: 0 0 0.2rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.quote-arrow:hover, .quote-arrow:focus-visible { background: var(--color-accent); color: var(--color-bg); outline: none; }
+.quote-dots { display: flex; gap: 0.55rem; }
+.quote-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: none; padding: 0; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.quote-dot.active { background: var(--color-accent); transform: scale(1.25); }
