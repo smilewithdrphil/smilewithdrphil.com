@@ -86,6 +86,10 @@
       {
         text: '“Dr. Phillip Platt is an engaging speaker that has the technical knowledge and charisma to captivate a room. His presentation on case selection, team engagement, and getting to yes in regard to Invisalign is invaluable and relatable. His easy-to-implement principles have me ready for action Monday morning!”',
         cite: 'Dr. Jay Brown · Joplin, MO'
+      },
+      {
+        text: '“He did a great job keeping the audience engaged throughout his presentation by asking questions and having commentary from the audience. I have had the gift of being able to hear him speak at other study club events, and he is a presenter that I look forward to hearing from in the future.”',
+        cite: 'Dr. Parth Patel · Joplin, MO'
       }
     ];
 
