@@ -202,11 +202,71 @@
     update();
   }
 
+  /* --- Speaking inquiry form: posts to the existing Google Form (responses + notifications unchanged) --- */
+  function initInquiryForm() {
+    var form = document.getElementById('inquiry-form');
+    if (!form) return;
+    var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdbHX1EDeqtlffgY0lSNICxZphMTmz4Q6_oAcyYLC9-tqHfcA/formResponse';
+    // Google Form field IDs. Email uses the form's built-in "collect emails" field (emailAddress);
+    // the form has no phone/date questions, so those are written into the top of Message.
+    var ENTRY = {
+      email: 'emailAddress',
+      name: 'entry.1717810137',
+      location: 'entry.1323458551',
+      format: 'entry.519812508',
+      message: 'entry.1689352846'
+    };
+    var errorBox = form.querySelector('.form-error');
+    var success = form.querySelector('.form-success');
+    var button = form.querySelector('button[type="submit"]');
+
+    function val(name) { return (form.elements[name].value || '').trim(); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
+      var name = val('name');
+      var email = val('email');
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Please add your name and a valid email so I can reply.';
+        errorBox.hidden = false;
+        (name ? form.elements.email : form.elements.name).focus();
+        return;
+      }
+      var header = [];
+      if (val('phone')) header.push('Phone: ' + val('phone'));
+      if (val('date')) header.push('Event date: ' + val('date'));
+      var body = new URLSearchParams();
+      body.append(ENTRY.email, email);
+      body.append(ENTRY.name, name);
+      body.append(ENTRY.location, val('location'));
+      if (val('format')) body.append(ENTRY.format, val('format'));
+      body.append(ENTRY.message, header.join('\n') + (header.length && val('message') ? '\n\n' : '') + val('message'));
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () {
+          Array.prototype.forEach.call(form.querySelectorAll('h3, .inquiry-sub, .field-row, .field, button'), function (el) {
+            if (!success.contains(el)) el.hidden = true;
+          });
+          success.hidden = false;
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = 'Send inquiry';
+          errorBox.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:smilewithdrphil@gmail.com">smilewithdrphil@gmail.com</a> instead.';
+          errorBox.hidden = false;
+        });
+    });
+  }
+
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     initFadeIn();
     setActiveNav();
     initQuoteRotator();
     initPhotoDots();
+    initInquiryForm();
   });
 })();

@@ -1067,3 +1067,24 @@ p + p { margin-top: 1.25rem; }
   .photo-dots span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-border); transition: background 0.2s, transform 0.2s; }
   .photo-dots span.active { background: var(--color-accent); transform: scale(1.25); }
 }
+
+/* Native speaking-inquiry form (replaces the Google Form embed, 2026-12-13) */
+.inquiry-form { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 2rem 2rem 2.25rem; box-shadow: 0 10px 30px rgba(13, 27, 42, 0.08); }
+.inquiry-form h3 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-bg); margin: 0 0 0.25rem; text-align: center; }
+.inquiry-form .inquiry-sub { text-align: center; color: var(--color-text-light); font-size: 0.95rem; margin: 0 0 1.5rem; }
+.inquiry-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.inquiry-form .field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--color-bg); margin-bottom: 1rem; }
+.inquiry-form .req { color: var(--color-accent); }
+.inquiry-form input, .inquiry-form select, .inquiry-form textarea { font: inherit; font-size: 1rem; font-weight: 400; color: var(--color-text); background: #fafafa; border: 1px solid var(--color-border); border-radius: 8px; padding: 0.7rem 0.8rem; width: 100%; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+.inquiry-form input:focus, .inquiry-form select:focus, .inquiry-form textarea:focus { outline: none; border-color: var(--color-accent); background: #fff; box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.2); }
+.inquiry-form textarea { resize: vertical; min-height: 6rem; }
+.inquiry-form button[type="submit"] { display: block; width: 100%; margin-top: 0.5rem; border: none; cursor: pointer; font: inherit; font-weight: 700; }
+.inquiry-form button[disabled] { opacity: 0.7; cursor: wait; }
+.inquiry-form .form-error { color: #b42318; font-size: 0.9rem; margin: 0 0 0.75rem; text-align: center; }
+.inquiry-form .form-success { text-align: center; padding: 1.5rem 0 0.5rem; }
+.inquiry-form .form-success p { color: var(--color-text-light); }
+.inquiry-form [hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .inquiry-form { padding: 1.5rem 1.1rem 1.75rem; }
+  .inquiry-form .field-row { grid-template-columns: 1fr; gap: 0; }
+}
