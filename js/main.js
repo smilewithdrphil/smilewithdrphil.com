@@ -88,7 +88,7 @@
         cite: 'Dr. Jay Brown · Joplin, MO'
       },
       {
-        text: '“He did a great job keeping the audience engaged throughout his presentation by asking questions and having commentary from the audience. I have had the gift of being able to hear him speak at other study club events, and he is a presenter that I look forward to hearing from in the future.”',
+        text: '“Dr. Platt kept the audience engaged throughout by asking questions and inviting discussion. I’ve heard him speak at other study club events, and he’s a presenter I look forward to hearing again.”',
         cite: 'Dr. Parth Patel · Joplin, MO'
       }
     ];
