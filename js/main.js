@@ -110,16 +110,24 @@
       window.addEventListener('load', lockHeight);
     }
 
+    // Hold each quote long enough to read: ~0.3s per word plus a 4s buffer, never under 10s.
+    function holdMs(text) {
+      var words = text.split(/\s+/).length;
+      return Math.max(10000, words * 300 + 4000);
+    }
+
     var i = 0;
-    setInterval(function () {
+    function next() {
       block.classList.add('quote-fading');
       setTimeout(function () {
         i = (i + 1) % quotes.length;
         p.textContent = quotes[i].text;
         cite.textContent = quotes[i].cite;
         block.classList.remove('quote-fading');
+        setTimeout(next, holdMs(quotes[i].text));
       }, 600);
-    }, 8000);
+    }
+    setTimeout(next, holdMs(quotes[0].text));
   }
 
   /* --- Init --- */
