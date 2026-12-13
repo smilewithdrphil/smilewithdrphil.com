@@ -1013,3 +1013,12 @@ p + p { margin-top: 1.25rem; }
     font-size: 0.95rem;
   }
 }
+
+/* Stage photo in the Talks section */
+.talk-photo { max-width: 900px; margin: 0 auto 2.5rem; }
+.talk-photo img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(13, 27, 42, 0.15); }
+.talk-photo figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: var(--color-text-light); }
+
+/* Speaker sheet download under the booking button */
+.speaker-sheet-link { margin-top: 1.25rem; font-size: 0.95rem; }
+.speaker-sheet-link a { color: var(--color-primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
