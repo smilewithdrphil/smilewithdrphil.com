@@ -177,10 +177,36 @@
     schedule();
   }
 
+  /* --- Stage photos: dots follow the swipe on phones --- */
+  function initPhotoDots() {
+    var row = document.querySelector('.talk-photos');
+    var dotsWrap = document.querySelector('.photo-dots');
+    if (!row || !dotsWrap) return;
+    var figs = row.querySelectorAll('figure');
+    var dots = [];
+    for (var k = 0; k < figs.length; k++) {
+      dots.push(dotsWrap.appendChild(document.createElement('span')));
+    }
+    function update() {
+      var center = row.scrollLeft + row.clientWidth / 2;
+      var best = 0, bestDist = Infinity;
+      for (var j = 0; j < figs.length; j++) {
+        var c = figs[j].offsetLeft + figs[j].offsetWidth / 2 - row.offsetLeft;
+        var dist = Math.abs(c - center);
+        if (dist < bestDist) { bestDist = dist; best = j; }
+      }
+      dots.forEach(function (d, j) { d.classList.toggle('active', j === best); });
+    }
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     initFadeIn();
     setActiveNav();
     initQuoteRotator();
+    initPhotoDots();
   });
 })();
