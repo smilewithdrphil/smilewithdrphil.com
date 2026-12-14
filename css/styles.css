@@ -1165,3 +1165,23 @@ html { scroll-padding-top: 80px; }
 @media (min-width: 861px) {
   .bottom-cta .booking-logistics { max-width: none; flex-wrap: nowrap; }
 }
+
+/* Tighter vertical rhythm (Phillip 2026-12-13: too much empty space above/below headings) */
+.prose > h2:first-child, .prose h2:first-child { margin-top: 0; }
+@media (max-width: 768px) {
+  :root { --section-pad: 3rem 1.25rem; }
+  .quote-band { padding: 2.75rem 1.25rem; }
+  .credential-strip { padding: 1.5rem 1.25rem; }
+}
+@media (max-width: 480px) {
+  :root { --section-pad: 2.5rem 1rem; }
+  .quote-band { padding: 2.25rem 1rem; }
+}
+
+/* Talks are the product: bigger, bolder talk titles and descriptions */
+.talk-featured h3 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+.talk-featured p { font-size: 1.05rem; }
+.session-card { border-top: 3px solid var(--color-accent); }
+.session-card h3 { font-size: clamp(1.3rem, 2.2vw, 1.5rem); line-height: 1.25; }
+.session-card p { font-size: 1.02rem; color: var(--color-text); opacity: 0.85; }
+.sessions-note { font-size: 1.05rem; color: var(--color-text); }
