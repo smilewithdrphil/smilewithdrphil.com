@@ -263,6 +263,9 @@
             if (!success.contains(el)) el.hidden = true;
           });
           success.hidden = false;
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: 'inquiry-form-sent', title: 'Inquiry form sent', event: true });
+          }
         })
         .catch(function () {
           button.disabled = false;
