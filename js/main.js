@@ -202,46 +202,48 @@
     update();
   }
 
-  /* --- Speaking inquiry form: posts to the existing Google Form (responses + notifications unchanged) --- */
+  /* --- Speaking inquiry form: posts to the smilewithdrphil@gmail.com Google Form (responses + notifications there) --- */
   function initInquiryForm() {
     var form = document.getElementById('inquiry-form');
     if (!form) return;
-    var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdbHX1EDeqtlffgY0lSNICxZphMTmz4Q6_oAcyYLC9-tqHfcA/formResponse';
-    // Google Form field IDs. Email uses the form's built-in "collect emails" field (emailAddress);
-    // the form has no phone/date questions, so those are written into the top of Message.
+    var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdKpefWxCP4XLTXXdBCIzYMHo-54GX5jqddrv3iEcIow_Ruzw/formResponse';
+    // Field IDs of that Google Form. Every question there is "required", so optional site fields
+    // are sent as "(not provided)" when blank; otherwise Google would silently reject the submission.
     var ENTRY = {
       email: 'emailAddress',
-      name: 'entry.1717810137',
-      location: 'entry.1323458551',
-      format: 'entry.519812508',
-      message: 'entry.1689352846'
+      name: 'entry.76457668',
+      phone: 'entry.247420456',
+      location: 'entry.1149986215',
+      format: 'entry.1337061327',
+      date: 'entry.331885898',
+      message: 'entry.1802996655'
     };
     var errorBox = form.querySelector('.form-error');
     var success = form.querySelector('.form-success');
     var button = form.querySelector('button[type="submit"]');
 
     function val(name) { return (form.elements[name].value || '').trim(); }
+    function orBlank(v) { return v || '(not provided)'; }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       errorBox.hidden = true;
-      var name = val('name');
-      var email = val('email');
-      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorBox.textContent = 'Please add your name and a valid email so I can reply.';
+      var name = val('name'), email = val('email'), format = val('format');
+      var problem = !name ? 'name' : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'email' : (!format ? 'format' : ''));
+      if (problem) {
+        errorBox.textContent = 'Please add your name, a valid email, and a preferred format so I can reply.';
         errorBox.hidden = false;
-        (name ? form.elements.email : form.elements.name).focus();
+        form.elements[problem].focus();
         return;
       }
-      var header = [];
-      if (val('phone')) header.push('Phone: ' + val('phone'));
-      if (val('date')) header.push('Event date: ' + val('date'));
       var body = new URLSearchParams();
       body.append(ENTRY.email, email);
       body.append(ENTRY.name, name);
-      body.append(ENTRY.location, val('location'));
-      if (val('format')) body.append(ENTRY.format, val('format'));
-      body.append(ENTRY.message, header.join('\n') + (header.length && val('message') ? '\n\n' : '') + val('message'));
+      body.append(ENTRY.phone, orBlank(val('phone')));
+      body.append(ENTRY.location, orBlank(val('location')));
+      body.append(ENTRY.format, format);
+      body.append(ENTRY.date, orBlank(val('date')));
+      body.append(ENTRY.message, orBlank(val('message')));
 
       button.disabled = true;
       button.textContent = 'Sending…';
