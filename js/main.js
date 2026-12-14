@@ -57,19 +57,6 @@
     });
   }
 
-  /* --- Active Nav Highlight --- */
-  function setActiveNav() {
-    var path = window.location.pathname.split('/').pop() || 'index.html';
-    var links = document.querySelectorAll('.nav-links a');
-
-    links.forEach(function (link) {
-      var href = link.getAttribute('href');
-      if (href === path || (path === '' && href === 'index.html')) {
-        link.classList.add('active');
-      }
-    });
-  }
-
   /* --- Rotating Quotes --- */
   function initQuoteRotator() {
     var block = document.querySelector('.quote-band blockquote');
@@ -143,10 +130,20 @@
       });
     }
 
+    var paused = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function schedule() {
       clearTimeout(timer);
+      if (paused || reduceMotion) return;   // manual arrows/dots still work
       timer = setTimeout(function () { goTo((i + 1) % quotes.length); }, holdMs(quotes[i].text));
     }
+    var band = block.closest('.quote-band') || block;
+    function pause() { paused = true; clearTimeout(timer); }
+    function resume() { paused = false; schedule(); }
+    band.addEventListener('mouseenter', pause);
+    band.addEventListener('mouseleave', resume);
+    band.addEventListener('focusin', pause);
+    band.addEventListener('focusout', function (e) { if (!band.contains(e.relatedTarget)) resume(); });
 
     function goTo(idx) {
       if (fading || idx === i) { schedule(); return; }
@@ -270,7 +267,6 @@
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     initFadeIn();
-    setActiveNav();
     initQuoteRotator();
     initPhotoDots();
     initInquiryForm();
