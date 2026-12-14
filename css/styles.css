@@ -1136,3 +1136,8 @@ html { scroll-padding-top: 80px; }
     transform: translateY(160%); transition: transform 0.25s ease; }
   .mobile-book-bar.show { transform: translateY(0); }
 }
+
+/* Phones: the floating Book bar replaces mid-page booking buttons (hero button stays; desktop keeps all) */
+@media (max-width: 768px) {
+  .pillars-cta, .section-cta { display: none; }
+}
