@@ -1150,3 +1150,6 @@ html { scroll-padding-top: 80px; }
 .email-alt { text-align: center; margin: 1.75rem 0 0; color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; }
 .email-alt a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .email-alt + .speaker-sheet-link { text-align: center; margin-top: 0.6rem; }
+
+/* Form without its own heading: the reply-time line leads the card */
+.inquiry-form .inquiry-sub { margin-top: 0; font-size: 1rem; }
