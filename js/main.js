@@ -275,7 +275,7 @@
       var atBook = book.getBoundingClientRect().top < window.innerHeight;
       var show = pastHero && !atBook;
       bar.classList.toggle('show', show);
-      bar.tabIndex = show ? 0 : -1;
+      var link = bar.querySelector('a'); if (link) link.tabIndex = show ? 0 : -1;
     }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
