@@ -1095,7 +1095,7 @@ p + p { margin-top: 1.25rem; }
 .case-card h3 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-bg); text-align: center; margin: 0.25rem 0 0.85rem; }
 .case-pair { display: grid; gap: 0.5rem; }
 .case-pair figure { position: relative; margin: 0; }
-.case-pair img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px; }
+.case-pair img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 8px; }
 .case-label { position: absolute; top: 0.5rem; left: 0.5rem; background: rgba(13, 27, 42, 0.85); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 4px; }
 .case-label-after { background: var(--color-accent); color: var(--color-bg); }
 .case-card p { font-size: 0.9rem; color: var(--color-text-light); text-align: center; margin: 0.85rem 0 0; }
