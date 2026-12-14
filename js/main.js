@@ -67,6 +67,10 @@
 
     var quotes = [
       {
+        text: '“He is incredibly knowledgeable, but what sets him apart is how approachable and genuinely encouraging he is. I walked out feeling like I wasn’t alone in the learning curve, and for the first time I believed I can really do this.”',
+        cite: 'Dr. Locke McAllister · Joplin, MO'
+      },
+      {
         text: '“Dr. Platt’s lecture was incredibly engaging from start to finish. It was both accessible to newer Invisalign providers and relevant to seasoned veterans, which is a difficult balance to achieve. I’m glad I had the chance to hear it.”',
         cite: 'Dr. Blake Roberts · Joplin, MO'
       },
