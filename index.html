@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
   <!-- Google Analytics (GA4, property "smilewithdrphil.com") -->
+  <script>
+    // Visit with ?preview to stop counting this browser (Phillip + friends). ?track turns counting back on.
+    (function () {
+      try {
+        var q = location.search;
+        if (/[?&]preview\b/.test(q)) localStorage.setItem('swdp_notrack', '1');
+        if (/[?&]track\b/.test(q)) localStorage.removeItem('swdp_notrack');
+        if (localStorage.getItem('swdp_notrack') === '1' || /[?&]preview\b/.test(q)) window['ga-disable-G-PR0YN6JC2G'] = true;
+      } catch (e) {}
+    })();
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PR0YN6JC2G"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
