@@ -264,11 +264,30 @@
     });
   }
 
+  /* --- Phone floating booking bar --- */
+  function initBookBar() {
+    var bar = document.querySelector('.mobile-book-bar');
+    var hero = document.querySelector('.hero');
+    var book = document.getElementById('book');
+    if (!bar || !hero || !book) return;
+    function update() {
+      var pastHero = hero.getBoundingClientRect().bottom < 0;
+      var atBook = book.getBoundingClientRect().top < window.innerHeight;
+      var show = pastHero && !atBook;
+      bar.classList.toggle('show', show);
+      bar.tabIndex = show ? 0 : -1;
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     initFadeIn();
     initQuoteRotator();
     initPhotoDots();
     initInquiryForm();
+    initBookBar();
   });
 })();

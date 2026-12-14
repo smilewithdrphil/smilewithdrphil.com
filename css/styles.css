@@ -1123,3 +1123,16 @@ html { scroll-padding-top: 80px; }
 .section-navy .speaker-sheet-link a { color: var(--color-accent); }
 .section-navy .inquiry-form { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); border-color: transparent; }
 .quote-band + .credential-strip { border-top: 1px solid rgba(232, 168, 56, 0.25); }
+
+/* Stronger light-section tint: soft blue-gray from the navy family (was #f3f4f6, too close to white) */
+.section-gray { background: #e8eef5; }
+
+/* Phone-only floating "Book Dr. Platt" bar: shows after the hero, hides once the Book section is reached */
+.mobile-book-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-book-bar { display: block; position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 900;
+    background: var(--color-accent); color: var(--color-bg); text-align: center; font-weight: 700; font-size: 1rem; padding: 0.9rem 1rem;
+    border-radius: 10px; text-decoration: none; box-shadow: 0 8px 24px rgba(13, 27, 42, 0.3);
+    transform: translateY(160%); transition: transform 0.25s ease; }
+  .mobile-book-bar.show { transform: translateY(0); }
+}
