@@ -177,21 +177,21 @@
     schedule();
   }
 
-  /* --- Stage photos: dots follow the swipe on phones --- */
-  function initPhotoDots() {
-    var row = document.querySelector('.talk-photos');
-    var dotsWrap = document.querySelector('.photo-dots');
+  /* --- Swipe rows on phones (stage photos, cases): dots follow the swipe --- */
+  function initSwipeDots(rowSel, dotsSel, itemSel) {
+    var row = document.querySelector(rowSel);
+    var dotsWrap = document.querySelector(dotsSel);
     if (!row || !dotsWrap) return;
-    var figs = row.querySelectorAll('figure');
+    var items = row.querySelectorAll(itemSel);
     var dots = [];
-    for (var k = 0; k < figs.length; k++) {
+    for (var k = 0; k < items.length; k++) {
       dots.push(dotsWrap.appendChild(document.createElement('span')));
     }
     function update() {
       var center = row.scrollLeft + row.clientWidth / 2;
       var best = 0, bestDist = Infinity;
-      for (var j = 0; j < figs.length; j++) {
-        var c = figs[j].offsetLeft + figs[j].offsetWidth / 2 - row.offsetLeft;
+      for (var j = 0; j < items.length; j++) {
+        var c = items[j].offsetLeft + items[j].offsetWidth / 2 - row.offsetLeft;
         var dist = Math.abs(c - center);
         if (dist < bestDist) { bestDist = dist; best = j; }
       }
@@ -200,6 +200,10 @@
     row.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+  }
+  function initPhotoDots() {
+    initSwipeDots('.talk-photos', '.photo-dots', ':scope > figure');
+    initSwipeDots('.case-grid', '.case-dots', ':scope > .case-card');
   }
 
   /* --- Speaking inquiry form: posts to the smilewithdrphil@gmail.com Google Form (responses + notifications there) --- */
