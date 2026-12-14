@@ -1127,18 +1127,17 @@ html { scroll-padding-top: 80px; }
 /* Stronger light-section tint: soft blue-gray from the navy family (was #f3f4f6, too close to white) */
 .section-gray { background: #e8eef5; }
 
-/* Phone-only floating "Book Dr. Platt" bar: shows after the hero, hides once the Book section is reached.
-   The FIXED wrapper is transparent on purpose: iOS Safari tints its toolbar from the background color of
-   fixed elements at the bottom edge, so the gold lives on the inner link, not the fixed element. */
+/* Phone-only floating "Book Dr. Platt" pill (bottom-right): shows after the hero, hides once Book is reached.
+   Deliberately NOT full-width: iOS Safari tints its toolbar from wide fixed elements at the bottom edge,
+   which turned the toolbar gold with the earlier full-width bar. A compact corner pill avoids that. */
 .mobile-book-bar { display: none; }
 @media (max-width: 768px) {
-  .mobile-book-bar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: transparent;
-    padding: 0 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); pointer-events: none;
-    transform: translateY(160%); transition: transform 0.25s ease; }
+  .mobile-book-bar { display: block; position: fixed; right: 1rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 900;
+    background: transparent; pointer-events: none; transform: translateY(220%); transition: transform 0.25s ease; }
   .mobile-book-bar.show { transform: translateY(0); }
-  .mobile-book-bar a { display: block; pointer-events: auto; background: var(--color-accent); color: var(--color-bg); text-align: center;
-    font-weight: 700; font-size: 1rem; padding: 0.9rem 1rem; border-radius: 10px; text-decoration: none;
-    box-shadow: 0 8px 24px rgba(13, 27, 42, 0.3); }
+  .mobile-book-bar a { display: inline-block; pointer-events: auto; background: var(--color-accent); color: var(--color-bg);
+    font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.2rem; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(13, 27, 42, 0.35); }
 }
 
 /* Phones: the floating Book bar replaces mid-page booking buttons (hero button stays; desktop keeps all) */
