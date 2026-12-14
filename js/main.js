@@ -213,6 +213,18 @@
   }
 
   /* --- Speaking inquiry form: posts to the smilewithdrphil@gmail.com Google Form (responses + notifications there) --- */
+  // Analytics: no-op if Google Analytics is blocked or not loaded.
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+
+  function initClickTracking() {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('[data-track]');
+      if (el) track(el.getAttribute('data-track').replace(/-/g, '_'), { link_text: (el.textContent || '').trim().slice(0, 80) });
+    });
+  }
+
   function initInquiryForm() {
     var form = document.getElementById('inquiry-form');
     if (!form) return;
@@ -263,9 +275,7 @@
             if (!success.contains(el)) el.hidden = true;
           });
           success.hidden = false;
-          if (window.goatcounter && window.goatcounter.count) {
-            window.goatcounter.count({ path: 'inquiry-form-sent', title: 'Inquiry form sent', event: true });
-          }
+          track('generate_lead', { form_name: 'speaker_inquiry', event_format: val('format') });
         })
         .catch(function () {
           button.disabled = false;
@@ -301,5 +311,6 @@
     initPhotoDots();
     initInquiryForm();
     initBookBar();
+    initClickTracking();
   });
 })();
