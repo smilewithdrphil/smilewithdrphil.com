@@ -1153,3 +1153,15 @@ html { scroll-padding-top: 80px; }
 
 /* Form without its own heading: the reply-time line leads the card */
 .inquiry-form .inquiry-sub { margin-top: 0; font-size: 1rem; }
+
+/* Booking logistics: each item is one unbreakable unit; dots between on wide screens, stacked on phones */
+.booking-logistics { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0; }
+.booking-logistics span { white-space: nowrap; }
+.booking-logistics span + span::before { content: "\00b7"; margin: 0 0.6rem; color: var(--color-accent); }
+@media (max-width: 860px) {
+  .booking-logistics { flex-direction: column; align-items: center; gap: 0.3rem; }
+  .booking-logistics span + span::before { content: none; }
+}
+@media (min-width: 861px) {
+  .bottom-cta .booking-logistics { max-width: none; flex-wrap: nowrap; }
+}
