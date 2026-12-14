@@ -179,11 +179,16 @@
   }
 
   /* --- Swipe rows on phones (stage photos, cases): dots follow the swipe --- */
-  function initSwipeDots(rowSel, dotsSel, itemSel) {
+  function initSwipeDots(rowSel, dotsSel, itemSel, startIndex) {
     var row = document.querySelector(rowSel);
     var dotsWrap = document.querySelector(dotsSel);
     if (!row || !dotsWrap) return;
     var items = row.querySelectorAll(itemSel);
+    // Phones only (the row scrolls sideways there): open on a chosen card instead of the first one.
+    if (startIndex && items[startIndex] && row.scrollWidth > row.clientWidth) {
+      var it = items[startIndex];
+      row.scrollLeft = it.offsetLeft - row.offsetLeft - (row.clientWidth - it.offsetWidth) / 2;
+    }
     var dots = [];
     for (var k = 0; k < items.length; k++) {
       dots.push(dotsWrap.appendChild(document.createElement('span')));
@@ -204,7 +209,7 @@
   }
   function initPhotoDots() {
     initSwipeDots('.talk-photos', '.photo-dots', ':scope > figure');
-    initSwipeDots('.case-grid', '.case-dots', ':scope > .case-card');
+    initSwipeDots('.case-grid', '.case-dots', ':scope > .case-card', 1);   // phones open on the deep bite case
   }
 
   /* --- Speaking inquiry form: posts to the smilewithdrphil@gmail.com Google Form (responses + notifications there) --- */
