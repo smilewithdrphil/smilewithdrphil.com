@@ -1191,3 +1191,7 @@ html { scroll-padding-top: 80px; }
 .deepdive-label { display: inline-block; background: var(--color-bg); color: var(--color-accent); font-weight: 700;
   font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.55rem 1.1rem; border-radius: 999px; }
 .deepdive-banner p { margin: 0.75rem 0 0; font-size: 1.05rem; color: var(--color-text); }
+
+/* Even line lengths for headings, centered intro lines, and captions (no lone-word orphans) - 2026-12-14 */
+h1, h2, h3, .prose p, .hero-message, .inquiry-sub, .case-card p, .talk-photos figcaption, .deepdive-banner p,
+.quote-band blockquote p, .email-alt { text-wrap: balance; }
