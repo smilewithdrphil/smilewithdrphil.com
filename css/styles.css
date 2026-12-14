@@ -1144,3 +1144,9 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 768px) {
   .pillars-cta, .section-cta { display: none; }
 }
+
+/* Book section: form is the primary action; email is a secondary line under it (2026-12-13) */
+#book.section-pad { padding-bottom: 2rem; }
+.email-alt { text-align: center; margin: 1.75rem 0 0; color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; }
+.email-alt a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.email-alt + .speaker-sheet-link { text-align: center; margin-top: 0.6rem; }
